@@ -1,0 +1,115 @@
+/* Konsistensi tipografi & kenyamanan baca */
+    html {
+      font-size: 15.5px;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      letter-spacing: -0.01em;
+      color: #1E3E1A;
+      background-color: #F7FAF1;
+    }
+
+    h1, h2, h3, .font-heading {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .font-serifLogo {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .btn-press {
+      transition: transform 0.14s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-press:active {
+      transform: scale(0.97);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+
+    .leaf-float {
+      animation: floatSlow 9s ease-in-out infinite;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .animate-slide-up {
+      animation: slideUp 0.25s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -10px;
+      width: 9px;
+      height: 14px;
+      border-radius: 3px;
+      animation: confettiFall 2.4s ease-in forwards;
+    }
+
+/* ===== Efek gerak ===== */
+.view-enter > div > * { animation: rise .5s cubic-bezier(.2,.8,.2,1) backwards; }
+.view-enter > div > *:nth-child(2) { animation-delay: .08s; }
+.view-enter > div > *:nth-child(3) { animation-delay: .16s; }
+.view-enter > div > *:nth-child(n+4) { animation-delay: .24s; }
+.view-enter .product-card { animation: rise .55s cubic-bezier(.2,.8,.2,1) backwards; }
+.view-enter .product-card:nth-child(2) { animation-delay: .1s; }
+.view-enter .product-card:nth-child(3) { animation-delay: .2s; }
+.view-enter .product-card:nth-child(n+4) { animation-delay: .3s; }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+
+.product-card { transition: transform .25s ease, box-shadow .25s ease; }
+.product-card img { transition: transform .45s ease; }
+@media (hover: hover) {
+  .product-card:hover { transform: translateY(-8px); box-shadow: 0 18px 36px -10px rgba(46,90,39,.28); }
+  .product-card:hover img { transform: scale(1.08); }
+  #desktop-nav button:hover { transform: translateX(6px); }
+}
+.product-card:active { transform: scale(.98); }
+#bottom-nav button.text-kn-primary i, #bottom-nav button.text-kn-primary svg { animation: pop .4s ease; }
+@keyframes pop { 50% { transform: translateY(-5px) scale(1.25); } }
+#floating-cart button.bump { animation: bump .45s ease; }
+@keyframes bump { 40% { transform: scale(1.07); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ===== Bunga jatuh ===== */
+.flower-layer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.flower-layer svg { position: absolute; top: -40px; opacity: .4; animation: flowerFall linear infinite; }
+@keyframes flowerFall { to { transform: translate(var(--drift), calc(100vh + 80px)) rotate(360deg); } }
